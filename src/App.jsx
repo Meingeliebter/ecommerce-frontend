@@ -14,10 +14,12 @@ import CheckoutPage from "./pages/CheckoutPage";
 import WishlistPage from "./pages/WishlistPage";
 import SearchPage from "./pages/SearchPage";
 import ProfilePage from "./pages/ProfilePage";
+import OrderDetailPage from "./pages/OrderDetailPage";
 import BlogPage from "./pages/BlogPage";
 import BlogArticlePage from "./pages/BlogArticlePage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
@@ -39,10 +41,25 @@ function App() {
                       />
                       <Route path="/carrito" element={<CartPage />} />
                       <Route path="/cart" element={<CartPage />} />
-                      <Route path="/checkout" element={<CheckoutPage />} />
+                      <Route
+                        path="/checkout"
+                        element={
+                          <ProtectedRoute>
+                            <CheckoutPage />
+                          </ProtectedRoute>
+                        }
+                      />
                       <Route path="/wishlist" element={<WishlistPage />} />
                       <Route path="/buscar" element={<SearchPage />} />
                       <Route path="/cuenta" element={<ProfilePage />} />
+                      <Route
+                        path="/cuenta/pedidos/:orderId"
+                        element={
+                          <ProtectedRoute>
+                            <OrderDetailPage />
+                          </ProtectedRoute>
+                        }
+                      />
                       <Route path="/blog" element={<BlogPage />} />
                       <Route path="/blog/:slug" element={<BlogArticlePage />} />
                       <Route path="/login" element={<LoginPage />} />

@@ -73,32 +73,47 @@ export default function ProfilePage() {
             </p>
           ) : (
             <div className="space-y-4">
-              {orders.map((order) => (
-                <div
-                  key={order.id}
-                  className="rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <p className="font-medium">{order.id}</p>
-                      <p className="text-sm text-neutral-400">
-                        {new Date(order.date).toLocaleDateString(locale === "es" ? "es-ES" : "en-US")}
-                      </p>
+              {orders.map((order) => {
+                const orderNumber = order.orderId || order.id;
+                const orderDate = new Date(order.createdAt || order.date).toLocaleDateString(locale === "es" ? "es-ES" : "en-US");
+                const itemCount = order.itemCount ?? order.items?.length ?? 0;
+
+                return (
+                  <div
+                    key={orderNumber}
+                    className="rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p className="font-medium">{orderNumber}</p>
+                        <p className="text-sm text-neutral-400">{orderDate}</p>
+                      </div>
+                      <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary-dark">
+                        {statusLabels[order.status] || order.status}
+                      </span>
+                      <span className="font-bold tabular-nums">{formatPrice(order.total, locale)}</span>
                     </div>
-                    <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary-dark">
-                      {statusLabels[order.status] || order.status}
-                    </span>
-                    <span className="font-bold tabular-nums">{formatPrice(order.total, locale)}</span>
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-neutral-500">
+                      <span>{itemCount} {t.profile.items}</span>
+                      <Link
+                        to={`/cuenta/pedidos/${orderNumber}`}
+                        className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white transition hover:bg-primary-dark"
+                      >
+                        {t.profile.viewOrder}
+                      </Link>
+                    </div>
+                    {order.items?.length > 0 ? (
+                      <ul className="mt-4 space-y-1 text-sm text-neutral-500">
+                        {order.items.map((item) => (
+                          <li key={item.id || item.cartKey || item.productId}>
+                            {item.productName || item.name} × {item.quantity || item.qty}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                   </div>
-                  <ul className="mt-3 space-y-1 text-sm text-neutral-500">
-                    {order.items.map((item) => (
-                      <li key={item.cartKey}>
-                        {item.name} × {item.qty}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </section>

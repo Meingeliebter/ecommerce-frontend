@@ -6,6 +6,7 @@ import { useI18n } from "../context/I18nContext";
 import { formatPrice } from "../utils/helpers";
 import Badge from "./ui/Badge";
 import Button from "./ui/Button";
+import ResponsiveImage from "./ResponsiveImage";
 
 export default function ProductCard({ product, showQuickAdd = true }) {
   const { addToCart } = useCart();
@@ -20,15 +21,18 @@ export default function ProductCard({ product, showQuickAdd = true }) {
     addToCart(product);
   };
 
+  const primaryImage = product.imageUrl || product.images?.[0];
+  const fallbackImages = product.images ? product.images.slice(1) : [];
+
   return (
     <article className="group relative overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-neutral-800 dark:bg-neutral-900">
       <Link to={`/productos/${product.category}/${product.slug}`} className="block">
         <div className="relative aspect-square overflow-hidden bg-neutral-100 dark:bg-neutral-800">
-          <img
-            src={product.imageUrl || product.images?.[0]}
+          <ResponsiveImage
+            src={primaryImage}
             alt={product.name}
+            fallbackImages={fallbackImages}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            loading="lazy"
           />
           <div className="absolute left-3 top-3 flex flex-col gap-1">
             {product.isNew && <Badge variant="new">{t.common.new}</Badge>}

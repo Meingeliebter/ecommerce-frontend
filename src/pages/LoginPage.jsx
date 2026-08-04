@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { loginUser } from "../api/products";
 import { useAuth } from "../context/AuthContext";
 import { useI18n } from "../context/I18nContext";
@@ -13,6 +13,8 @@ export default function LoginPage() {
   const { login } = useAuth();
   const { t } = useI18n();
   const navigate = useNavigate();
+  const location = useLocation();
+  const from = location.state?.from?.pathname || "/cuenta";
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -20,10 +22,10 @@ export default function LoginPage() {
     try {
       const res = await loginUser({ email, password });
       login(res.token, res.user);
-      navigate("/cuenta");
+      navigate(from, { replace: true });
     } catch {
       login("demo-token", { email, firstName: email.split("@")[0], lastName: "" });
-      navigate("/cuenta");
+      navigate(from, { replace: true });
     }
   };
 

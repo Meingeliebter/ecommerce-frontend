@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from "react";
+import { getOrders } from "../api/orders";
 
 const AuthContext = createContext();
 
@@ -30,6 +31,21 @@ export function AuthProvider({ children }) {
     if (saved) setOrders(JSON.parse(saved));
   }, []);
 
+  useEffect(() => {
+    if (!token) return;
+
+    getOrders()
+      .then((remoteOrders) => {
+        if (Array.isArray(remoteOrders)) {
+          setOrders(remoteOrders);
+          localStorage.setItem("beauty-orders", JSON.stringify(remoteOrders));
+        }
+      })
+      .catch(() => {
+        // keep local orders if remote fetch fails
+      });
+  }, [token]);
+
   const login = (newToken, userData) => {
     localStorage.setItem("token", newToken);
     setToken(newToken);
@@ -40,6 +56,7 @@ export function AuthProvider({ children }) {
     localStorage.removeItem("token");
     setToken(null);
     setUser(null);
+    setOrders([]);
   };
 
   const addOrder = (order) => {

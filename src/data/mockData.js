@@ -274,6 +274,149 @@ export const PRODUCTS = [
     variants: [{ id: "8-15", label: "15ml", price: 22.0, stock: 56 }],
     reviews: [],
   },
+  {
+    id: "9",
+    slug: "kit-skincare-minimalista",
+    name: "Kit Skincare Minimalista",
+    brand: "Beauty Lab",
+    category: "skincare",
+    price: 49.9,
+    originalPrice: 59.0,
+    description:
+      "Set de cuidado facial con limpiador, tónico y crema hidratante ligera. Ideal para rutinas sencillas y efectivas.",
+    ingredients:
+      "Aqua, Glycerin, Niacinamide, Sodium Hyaluronate, Panthenol, Butylene Glycol, Botanical Extracts.",
+    howToUse:
+      "Limpia por la mañana y noche, aplica tónico con algodón y finaliza con la crema hidratante.",
+    imageUrl:
+      "https://images.unsplash.com/photo-1581092331934-2f5ef10f490a?w=600&h=600&fit=crop",
+    images: [
+      "https://images.unsplash.com/photo-1581092331934-2f5ef10f490a?w=600&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=600&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&h=600&fit=crop",
+    ],
+    rating: 4.6,
+    reviewCount: 102,
+    skinType: ["Normal", "Seca", "Mixta", "Sensible"],
+    skinTone: ["Muy claro", "Claro", "Medio", "Medio oscuro"],
+    stock: 74,
+    isBestseller: true,
+    variants: [{ id: "9-kit", label: "Kit completo", price: 49.9, stock: 74 }],
+    reviews: [
+      {
+        id: "r4",
+        author: "Camila G.",
+        rating: 5,
+        text: "Perfecto para quienes quieren una rutina simple pero muy efectiva.",
+        date: "2025-05-20",
+      },
+    ],
+  },
+  {
+    id: "10",
+    slug: "crema-reparadora-capilar",
+    name: "Crema Reparadora Capilar",
+    brand: "Nature Glow",
+    category: "hair",
+    price: 21.5,
+    description:
+      "Crema leave-in sin enjuague que repara puntas abiertas y controla el frizz con un acabado suave.",
+    ingredients:
+      "Aqua, Argania Spinosa Kernel Oil, Cetearyl Alcohol, Behentrimonium Chloride, Panthenol, Fragrance.",
+    howToUse:
+      "Aplicar de medios a puntas sobre cabello húmedo, peinar y dejar secar al aire o con secador.",
+    imageUrl:
+      "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=600&h=600&fit=crop",
+    images: [
+      "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=600&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1506084868230-bb9d95c24759?w=600&h=600&fit=crop",
+    ],
+    rating: 4.5,
+    reviewCount: 76,
+    stock: 53,
+    variants: [{ id: "10-120", label: "120ml", price: 21.5, stock: 53 }],
+    reviews: [],
+  },
+  {
+    id: "11",
+    slug: "spray-fijador-perfumado",
+    name: "Spray Fijador Perfumado",
+    brand: "Beauty Lab",
+    category: "fragrance",
+    price: 32.0,
+    description:
+      "Fixador ligero con aroma floral-chypre. Mantiene el perfume en la piel y el cabello durante horas.",
+    ingredients:
+      "Alcohol Denat, Aqua, Parfum, Limonene, Linalool, Benzyl Salicylate.",
+    howToUse:
+      "Rociar sobre la piel o el cabello después de aplicar tu fragancia favorita.",
+    imageUrl:
+      "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&h=600&fit=crop",
+    images: [
+      "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1509551388414-58c0cba58190?w=600&h=600&fit=crop",
+    ],
+    rating: 4.3,
+    reviewCount: 42,
+    stock: 38,
+    variants: [{ id: "11-100", label: "100ml", price: 32.0, stock: 38 }],
+    reviews: [],
+  },
+  {
+    id: "12",
+    slug: "paleta-sombras-bronce",
+    name: "Paleta Sombras Bronze Glow",
+    brand: "Pure Skin",
+    category: "makeup",
+    price: 26.0,
+    description:
+      "Paleta de sombras con tonos tierra y brillo cálido. Textura sedosa y fácil de difuminar.",
+    ingredients:
+      "Talc, Mica, Dimethicone, Magnesium Stearate, CI 77491, CI 77492, CI 77007.",
+    howToUse:
+      "Aplica tonos mate en el párpado móvil y utiliza los tonos brillantes en el centro para dar dimensión.",
+    imageUrl:
+      "https://images.unsplash.com/photo-1573497165966-f41788d0b1f4?w=600&h=600&fit=crop",
+    images: [
+      "https://images.unsplash.com/photo-1573497165966-f41788d0b1f4?w=600&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1580910051072-172976a4f1ad?w=600&h=600&fit=crop",
+    ],
+    rating: 4.7,
+    reviewCount: 54,
+    skinType: ["Normal", "Grasa", "Mixta"],
+    skinTone: ["Muy claro", "Claro", "Medio", "Medio oscuro", "Oscuro"],
+    stock: 29,
+    isBestseller: true,
+    variants: [{ id: "12-palette", label: "Paleta estándar", price: 26.0, stock: 29 }],
+    reviews: [],
+  },
+  {
+    id: "13",
+    slug: "mascarilla-noche-renovadora",
+    name: "Mascarilla Noche Renovadora",
+    brand: "Pure Skin",
+    category: "skincare",
+    price: 27.5,
+    description:
+      "Mascarilla nocturna con AHA y péptidos para renovar la piel mientras duermes.",
+    ingredients:
+      "Aqua, Glycolic Acid, Lactic Acid, Peptide Complex, Ceramide NP, Glycerin.",
+    howToUse:
+      "Aplicar antes de dormir sobre rostro limpio. Dejar actuar toda la noche y enjuagar por la mañana.",
+    imageUrl:
+      "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600&h=600&fit=crop",
+    images: [
+      "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1596462502278-27bfdd403348?w=600&h=600&fit=crop",
+    ],
+    rating: 4.6,
+    reviewCount: 88,
+    skinType: ["Seca", "Mixta", "Sensible"],
+    skinTone: ["Claro", "Medio", "Medio oscuro"],
+    stock: 62,
+    variants: [{ id: "13-50", label: "50ml", price: 27.5, stock: 62 }],
+    reviews: [],
+  },
 ];
 
 export const BLOG_POSTS = [
