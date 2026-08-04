@@ -2,7 +2,6 @@ import { useState, useEffect, useMemo } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { SlidersHorizontal, X } from "lucide-react";
 import { fetchProducts } from "../api/products";
-import { filterProducts } from "../utils/helpers";
 import { CATEGORIES } from "../data/mockData";
 import ProductCard from "../components/ProductCard";
 import ProductFilters from "../components/catalog/ProductFilters";
@@ -33,10 +32,23 @@ export default function CatalogPage() {
   );
 
   useEffect(() => {
-    fetchProducts().then(setProducts).finally(() => setLoading(false));
-  }, []);
+    setLoading(true);
+    const searchFilters = {
+      category: category || searchParams.get("category") || null,
+      brand: searchParams.getAll("brand"),
+      skinType: searchParams.getAll("skinType"),
+      skinTone: searchParams.getAll("skinTone"),
+      minPrice: searchParams.get("minPrice") ? Number(searchParams.get("minPrice")) : null,
+      maxPrice: searchParams.get("maxPrice") ? Number(searchParams.get("maxPrice")) : null,
+      q: searchParams.get("q") || null,
+    };
 
-  const filtered = useMemo(() => filterProducts(products, filters), [products, filters]);
+    fetchProducts(searchFilters)
+      .then(setProducts)
+      .finally(() => setLoading(false));
+  }, [category, searchParams]);
+
+  const filtered = products;
 
   const categoryName =
     CATEGORIES.find((c) => c.slug === category || c.id === filters.category)?.name ||

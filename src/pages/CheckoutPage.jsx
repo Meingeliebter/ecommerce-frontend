@@ -7,6 +7,8 @@ import { useI18n } from "../context/I18nContext";
 import { formatPrice } from "../utils/helpers";
 import SEO from "../components/SEO";
 import Button from "../components/ui/Button";
+import ResponsiveImage from "../components/ResponsiveImage";
+import { createCheckout } from "../api/checkout";
 
 export default function CheckoutPage() {
   const { t, locale } = useI18n();
@@ -15,6 +17,7 @@ export default function CheckoutPage() {
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
   const [orderId, setOrderId] = useState(null);
+  const [error, setError] = useState(null);
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
@@ -39,20 +42,47 @@ export default function CheckoutPage() {
 
   const updateForm = (field, value) => setForm((f) => ({ ...f, [field]: value }));
 
-  const handlePlaceOrder = () => {
-    const id = `BTY-${Date.now().toString(36).toUpperCase()}`;
-    setOrderId(id);
-    addOrder({
-      id,
-      date: new Date().toISOString(),
-      items: [...items],
-      total,
-      status: "processing",
-      shipping: form.shipping,
-      address: `${form.address}, ${form.city} ${form.zip}`,
-    });
-    clearCart();
-    setStep(3);
+  const handlePlaceOrder = async () => {
+    setError(null);
+
+    try {
+      const payload = {
+        items: items.map((item) => ({
+          productId: item.id,
+          variantId: item.variantId,
+          productName: item.name,
+          imageUrl: item.imageUrl,
+          quantity: item.qty,
+          unitPrice: item.price,
+        })),
+        firstName: form.firstName,
+        lastName: form.lastName,
+        address: form.address,
+        city: form.city,
+        zip: form.zip,
+        country: form.country,
+        phone: form.phone,
+        shipping: form.shipping,
+        payment: form.payment,
+      };
+
+      const response = await createCheckout(payload);
+      setOrderId(response.orderId);
+      addOrder({
+        id: response.orderId,
+        date: new Date().toISOString(),
+        items: [...items],
+        total,
+        status: response.status,
+        shipping: form.shipping,
+        address: `${form.address}, ${form.city} ${form.zip}`,
+      });
+      clearCart();
+      setStep(3);
+    } catch (err) {
+      setError(t.checkout.orderError);
+      console.error(err);
+    }
   };
 
   if (items.length === 0 && step < 3) {
@@ -201,6 +231,12 @@ export default function CheckoutPage() {
                   </div>
                 )}
 
+                {error && (
+                  <div className="rounded-xl border border-error/20 bg-error/5 p-4 text-sm text-error">
+                    {error}
+                  </div>
+                )}
+
                 <div className="flex gap-3">
                   <Button variant="outline" onClick={() => setStep(1)}>{t.checkout.back}</Button>
                   <Button onClick={handlePlaceOrder}>{t.checkout.placeOrder}</Button>
@@ -219,7 +255,7 @@ export default function CheckoutPage() {
                   {t.checkout.orderNumber}: <strong>{orderId}</strong>
                 </p>
                 <div className="mt-6 flex justify-center gap-3">
-                  <Button onClick={() => navigate("/cuenta")}>{t.profile.orders}</Button>
+                  <Button onClick={() => navigate(`/cuenta/pedidos/${orderId}`)}>{t.profile.viewOrder}</Button>
                   <Button variant="outline" onClick={() => navigate("/productos")}>
                     {t.cart.continueShopping}
                   </Button>
@@ -234,7 +270,7 @@ export default function CheckoutPage() {
               <ul className="mb-4 space-y-3">
                 {items.map((item) => (
                   <li key={item.cartKey} className="flex gap-3 text-sm">
-                    <img src={item.imageUrl} alt="" className="h-12 w-12 rounded-lg object-cover" />
+                    <ResponsiveImage src={item.imageUrl} alt={item.name} className="h-12 w-12 rounded-lg object-cover" />
                     <div className="flex-1">
                       <p className="line-clamp-1">{item.name}</p>
                       <p className="text-neutral-400">×{item.qty}</p>

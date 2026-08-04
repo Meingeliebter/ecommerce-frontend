@@ -1,10 +1,12 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
 import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
 import { useI18n } from "../context/I18nContext";
 import { formatPrice } from "../utils/helpers";
 import Drawer from "./ui/Drawer";
 import Button from "./ui/Button";
+import ResponsiveImage from "./ResponsiveImage";
 
 export default function CartDrawer() {
   const {
@@ -18,7 +20,18 @@ export default function CartDrawer() {
     amountToFreeShipping,
     lastRemoved,
   } = useCart();
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const { t, locale } = useI18n();
+
+  const handleCheckout = () => {
+    setIsOpen(false);
+    if (user) {
+      navigate("/checkout");
+    } else {
+      navigate("/login");
+    }
+  };
 
   const shippingProgress = Math.min(100, (subtotal / 50) * 100);
 
@@ -67,7 +80,7 @@ export default function CartDrawer() {
                 key={item.cartKey}
                 className="flex gap-3 rounded-xl border border-neutral-100 p-3 dark:border-neutral-800"
               >
-                <img
+                <ResponsiveImage
                   src={item.imageUrl}
                   alt={item.name}
                   className="h-20 w-20 rounded-lg object-cover"
@@ -121,11 +134,9 @@ export default function CartDrawer() {
               <span className="font-serif text-lg font-semibold">{t.cart.total}</span>
               <span className="text-lg font-bold tabular-nums">{formatPrice(subtotal, locale)}</span>
             </div>
-            <Link to="/checkout" onClick={() => setIsOpen(false)}>
-              <Button className="w-full" size="lg">
-                {t.cart.checkout}
-              </Button>
-            </Link>
+            <Button onClick={handleCheckout} className="w-full" size="lg">
+              {user ? t.cart.checkout : t.cart.loginToCheckout}
+            </Button>
           </div>
         </>
       )}

@@ -1,5 +1,7 @@
 import { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { getCartKey } from "../utils/helpers";
+import { getCart, updateCart } from "../api/cart";
+import { useAuth } from "./AuthContext";
 
 const CartContext = createContext();
 const FREE_SHIPPING_THRESHOLD = 50;
@@ -13,14 +15,63 @@ function loadCart() {
   }
 }
 
+function toRemoteCart(items) {
+  return {
+    items: items.map((item) => ({
+      productId: item.id,
+      variantId: item.variantId,
+      productName: item.name,
+      imageUrl: item.imageUrl,
+      quantity: item.qty,
+      unitPrice: item.price,
+    })),
+  };
+}
+
+function fromRemoteCart(remote) {
+  return remote.items.map((item) => ({
+    cartKey: getCartKey(item.productId, item.variantId),
+    id: item.productId,
+    variantId: item.variantId,
+    name: item.productName,
+    brand: item.brand,
+    variantLabel: item.variantLabel,
+    price: item.unitPrice,
+    imageUrl: item.imageUrl,
+    qty: item.quantity,
+  }));
+}
+
 export function CartProvider({ children }) {
   const [items, setItems] = useState(loadCart);
   const [isOpen, setIsOpen] = useState(false);
   const [lastRemoved, setLastRemoved] = useState(null);
+  const { user } = useAuth();
 
   useEffect(() => {
     localStorage.setItem("beauty-cart", JSON.stringify(items));
   }, [items]);
+
+  useEffect(() => {
+    if (!user) return;
+
+    getCart()
+      .then((remoteCart) => {
+        if (remoteCart?.items?.length) {
+          setItems(fromRemoteCart(remoteCart));
+        }
+      })
+      .catch(() => {
+        // fallback silently if carrito remoto no está disponible
+      });
+  }, [user]);
+
+  useEffect(() => {
+    if (!user || items.length === 0) return;
+    updateCart(toRemoteCart(items)).catch(() => {
+      // ignore sync errors, se guarda localmente
+    });
+  }, [user, items]);
 
   const addToCart = useCallback((product, variant, qty = 1) => {
     const variantData = variant || product.variants?.[0];

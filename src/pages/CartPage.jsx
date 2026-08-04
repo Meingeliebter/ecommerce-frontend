@@ -1,12 +1,24 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
 import { useI18n } from "../context/I18nContext";
 import { formatPrice } from "../utils/helpers";
 import Button from "../components/ui/Button";
+import ResponsiveImage from "../components/ResponsiveImage";
 
 export default function CartPage() {
   const { items, removeFromCart, updateQty, subtotal, setIsOpen } = useCart();
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const { t, locale } = useI18n();
+
+  const handleCheckout = () => {
+    if (user) {
+      navigate("/checkout");
+    } else {
+      navigate("/login");
+    }
+  };
 
   if (items.length === 0) {
     return (
@@ -29,7 +41,7 @@ export default function CartPage() {
               key={item.cartKey}
               className="flex gap-4 rounded-2xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900"
             >
-              <img src={item.imageUrl} alt={item.name} className="h-24 w-24 rounded-xl object-cover" />
+              <ResponsiveImage src={item.imageUrl} alt={item.name} className="h-24 w-24 rounded-xl object-cover" />
               <div className="flex flex-1 flex-col">
                 <p className="text-xs text-neutral-400">{item.brand}</p>
                 <p className="font-medium">{item.name}</p>
@@ -73,9 +85,9 @@ export default function CartPage() {
             <span>{t.cart.total}</span>
             <span className="tabular-nums">{formatPrice(subtotal, locale)}</span>
           </div>
-          <Link to="/checkout" className="mt-4 block">
-            <Button className="w-full" size="lg">{t.cart.checkout}</Button>
-          </Link>
+          <Button onClick={handleCheckout} className="mt-4 w-full" size="lg">
+            {user ? t.cart.checkout : t.cart.loginToCheckout}
+          </Button>
           <button
             onClick={() => setIsOpen(true)}
             className="mt-2 w-full text-center text-sm text-primary hover:underline"

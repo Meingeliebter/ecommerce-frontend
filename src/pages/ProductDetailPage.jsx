@@ -9,6 +9,7 @@ import { formatPrice } from "../utils/helpers";
 import SEO, { ProductSchema } from "../components/SEO";
 import ProductCard from "../components/ProductCard";
 import Button from "../components/ui/Button";
+import ResponsiveImage from "../components/ResponsiveImage";
 
 export default function ProductDetailPage() {
   const { category, slug } = useParams();
@@ -80,9 +81,10 @@ export default function ProductDetailPage() {
       <div className="grid gap-8 pb-12 lg:grid-cols-2 lg:gap-12">
         <div>
           <div className="mb-3 aspect-square overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-800">
-            <img
+            <ResponsiveImage
               src={images[activeImage]}
               alt={product.name}
+              fallbackImages={images}
               className="h-full w-full object-cover"
             />
           </div>
@@ -96,7 +98,12 @@ export default function ProductDetailPage() {
                     i === activeImage ? "border-primary" : "border-transparent"
                   }`}
                 >
-                  <img src={img} alt="" className="h-full w-full object-cover" />
+                  <ResponsiveImage
+                    src={img}
+                    alt={`${product.name} ${i + 1}`}
+                    fallbackImages={images}
+                    className="h-full w-full object-cover"
+                  />
                 </button>
               ))}
             </div>

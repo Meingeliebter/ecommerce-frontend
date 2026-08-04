@@ -4,6 +4,7 @@ import { Search } from "lucide-react";
 import { useI18n } from "../context/I18nContext";
 import { searchSuggestions } from "../utils/helpers";
 import { POPULAR_SEARCHES } from "../data/mockData";
+import ResponsiveImage from "./ResponsiveImage";
 
 export default function SearchBar({ products, blogPosts }) {
   const { t } = useI18n();
@@ -76,7 +77,7 @@ export default function SearchBar({ products, blogPosts }) {
                   onClick={() => goSearch(p.name)}
                   className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm hover:bg-neutral-50 dark:hover:bg-neutral-800"
                 >
-                  <img src={p.imageUrl} alt="" className="h-10 w-10 rounded-lg object-cover" />
+                  <ResponsiveImage src={p.imageUrl} alt={p.name} className="h-10 w-10 rounded-lg object-cover" />
                   <div>
                     <p className="font-medium">{p.name}</p>
                     <p className="text-xs text-neutral-400">{p.brand}</p>
